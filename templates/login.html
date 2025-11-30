@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            background-image: url('https://i.pinimg.com/1200x/46/b5/60/46b560a57436516b1328fdac533fd1fe.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            font-family: 'Cursive', sans-serif;
+        }
+        h1 {
+            text-align: center;
+            font-size: 60px;
+            color: red;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            margin-top: 50px;
+        }
+        .login-form {
+            width: 350px;
+            margin: 50px auto;
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: red;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .login-form a {
+            color: yellow;
+        }
+        .flash-message {
+            text-align: center;
+            margin-bottom: 10px;
+            color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Đưa Anh Về Đất Mẹ</h1>
+
+    <div class="login-form">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-message">
+              {% for msg in messages %}
+                {{ msg }}<br>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <label for="username">Tên đăng nhập:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password" style="margin-top:10px;">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <p style="text-align:center; margin-top:10px;">
+            Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký</a>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Thông Tin Liệt Sĩ</title>
+    <style>
+        body { background:#f0f2f5; margin:0; font-family:Arial,sans-serif; }
+        h1 { text-align:center; padding:20px; color:#333; }
+        .form-container { width:60%; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px #ccc; }
+        .form-container input, select { width:100%; padding:12px; margin:8px 0 15px; border-radius:6px; border:1px solid #aaa; }
+        button { padding:12px 20px; background:#1877f2; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px; }
+        button:hover { background:#0f5ec7; }
+        .feed { width:60%; margin:30px auto; }
+        .post { background:white; padding:15px; border-radius:10px; margin-bottom:20px; box-shadow:0 0 10px #bbb; }
+        .post img { max-width:100%; border-radius:10px; margin-top:10px; }
+        .role { color:#555; font-style:italic; }
+        .duplicate { color:red; font-weight:bold; text-align:center; font-size:18px; margin:10px 0; }
+    </style>
+</head>
+<body>
+
+<h1>NHẬP THÔNG TIN LIỆT SĨ</h1>
+
+<div class="form-container">
+    <form action="/home" method="POST" enctype="multipart/form-data">
+        <label>Họ tên liệt sĩ:</label>
+        <input type="text" name="hoten" required>
+
+        <label>Ngày sinh:</label>
+        <input type="text" name="ngaysinh" required>
+
+        <label>Quê quán:</label>
+        <input type="text" name="quequan" required>
+
+        <label>Ngày hi sinh:</label>
+        <input type="text" name="ngayhisin" required>
+
+        <label>Số điện thoại người đăng:</label>
+        <input type="text" name="lienhe" required>
+
+        <label>Bạn là:</label>
+        <select name="role" required>
+            <option value="Người thân">Tôi là người thân</option>
+            <option value="Người tìm kiếm">Tôi là người tìm kiếm</option>
+        </select>
+
+        <label>Hình ảnh (không bắt buộc):</label>
+        <input type="file" name="hinh">
+
+        <button type="submit">Đăng Thông Tin</button>
+    </form>
+</div>
+
+{% if duplicate_found %}
+    <div class="duplicate">🎉 Phát hiện có thông tin trùng khớp!</div>
+    <div class="feed">
+        {% for s in matched_soldiers %}
+            <div class="post">
+                <h2>{{ s.hoten }}</h2>
+                <p><strong>Ngày sinh:</strong> {{ s.ngaysinh }}</p>
+                <p><strong>Quê quán:</strong> {{ s.quequan }}</p>
+                <p><strong>Ngày hi sinh:</strong> {{ s.ngayhisin }}</p>
+                <p><strong>Số điện thoại người đăng:</strong> {{ s.lienhe }}</p>
+                <p class="role">Đối tượng đăng: {{ s.role }}</p>
+                {% if s.hinh %}
+                    <img src="{{ url_for('static', filename=s.hinh.split('static/')[-1]) }}">
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- FEED HIỂN THỊ TOÀN BỘ DỮ LIỆU -->
+<div class="feed">
+    <h1 style="font-size:26px;">🕊️ TẤT CẢ THÔNG TIN ĐÃ ĐĂNG</h1>
+    {% for s in soldiers %}
+        <div class="post">
+            <h2>{{ s.hoten }}</h2>
+            <p><strong>Ngày sinh:</strong> {{ s.ngaysinh }}</p>
+            <p><strong>Quê quán:</strong> {{ s.quequan }}</p>
+            <p><strong>Số điện thoại người đăng:</strong> {{ s.lienhe }}</p>
+            <p class="role">Đối tượng đăng: {{ s.role }}</p>
+            {% if s.hinh %}
+                <img src="{{ url_for('static', filename=s.hinh.split('static/')[-1]) }}">
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
